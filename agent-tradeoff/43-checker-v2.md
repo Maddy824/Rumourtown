@@ -1,9 +1,9 @@
 # 43: Checker v2, epistemic negation handled at clause level
 
 Read `agent-tradeoff/CONTINUE.md` section 3 first; every rule binds. Then read:
-- `/Users/maddy/B2B/rumortown-audit/debate/verdict.md` (item 1);
-- `/Users/maddy/B2B/rumortown-audit/debate/round1-codex-on-fable.md` (your own verification, including the six false rescues in `codex-checks/verifier_false_rescues.json`);
-- `/Users/maddy/B2B/rumortown-audit/breakdown-fable/report.md` (the M9 measurement);
+- `../rumortown-audit/debate/verdict.md` (item 1);
+- `../rumortown-audit/debate/round1-codex-on-fable.md` (your own verification, including the six false rescues in `codex-checks/verifier_false_rescues.json`);
+- `../rumortown-audit/breakdown-fable/report.md` (the M9 measurement);
 - `apps/rumortown/src/agentic/verifier.ts`;
 - `bench/slm/verifier.ts`;
 - `bench/slm/rescore.ts`;

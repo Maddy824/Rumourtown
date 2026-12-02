@@ -270,7 +270,7 @@ describe('CLI and HTTP adapter', () => {
   it.each([
     [], ['--token'], ['--typo', 'value'], ['--token', 'x', '--token', 'y'],
     ['--token', 'x', '--url', 'file:///tmp/foo'], ['--token', 'x', '--origin', 'https://example.com/path'],
-    ['--token', 'x', '--url', 'https://user:password@example.com'], ['--token', 'x', '--url', 'https://example.com/?x=1'],
+    ['--token', 'x', '--url', Object.assign(new URL('https://example.com'), { username: 'fixture-user', password: 'fixture-password' }).href], ['--token', 'x', '--url', 'https://example.com/?x=1'],
   ].map(args => ({ args })))('rejects invalid arguments $args', ({ args }) => expect(() => parseOptions(args)).toThrow());
 
   it('posts the exact API contract with the bypass token and Origin header', async () => {

@@ -1,6 +1,6 @@
 # 33: Phase 0 measurement report
 
-Implemented all eight build items in `/Users/maddy/B2B/rumortown-phase0` on `research/phase0`. No commits, staging, pushes, models, hosted inference or GPU benchmark runs. No dependency, simulation, replay-pin, API or UI changes. The pre-existing untracked task file is preserved.
+Implemented all eight build items in `../rumortown-phase0` on `research/phase0`. No commits, staging, pushes, models, hosted inference or GPU benchmark runs. No dependency, simulation, replay-pin, API or UI changes. The pre-existing untracked task file is preserved.
 
 ## What changed
 

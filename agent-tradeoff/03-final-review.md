@@ -3,7 +3,7 @@
 Run this as a read-only Codex task and capture the final message as the report:
 
 ```sh
-codex exec -s read-only -C /Users/maddy/B2B/rumortown -c model_reasoning_effort=high \
+codex exec -s read-only -C . -c model_reasoning_effort=high \
   -o agent-tradeoff/reports/03-final-review.md \
   "Read agent-tradeoff/03-final-review.md and perform the review it describes. Your final message is the review."
 ```

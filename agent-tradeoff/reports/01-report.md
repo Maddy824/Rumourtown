@@ -94,7 +94,7 @@ git add apps/rumortown/src/sim/types.ts apps/rumortown/src/sim/engine.ts apps/ru
 It failed with exit 128:
 
 ```text
-fatal: Unable to create '/Users/maddy/B2B/rumortown/.git/index.lock': Operation not permitted
+fatal: Unable to create './.git/index.lock': Operation not permitted
 ```
 
 No integration commits were created and nothing was staged by this task. The branch remains `build/village`. The verified implementation, report, and reproducible Node script remain in the working tree. Finishing the required commits needs a session allowed to write `.git`; no permission bypass was attempted.

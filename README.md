@@ -39,16 +39,16 @@ flowchart LR
 
 See [architecture and request paths](docs/architecture.md) for the module boundaries and [research status](docs/research/README.md) for measured results and open questions.
 
-## Run locally
+## Quickstart
 
 Use Node **22.12 or later in the 22.x line, or Node 24+**, and npm. CI checks Node 22 and 25. From the repository root:
 
 ```sh
 npm ci
-npm run dev
+npm run build
 ```
 
-Open the local address printed by Vite. `npm test` runs the test suite; `npm run build` creates the browser build. Both player-written whispers and the ready-made rumor menu work locally. Write up to 100 characters and preview the exact story before sending. Without inference, the story spreads with neutral meaning. Confirmed wording appears in dialogue, replay links and research exports; unsent input does not.
+Run `npm run dev` to start the development server, then open the local address printed by Vite. `npm test` runs the test suite; the build creates the browser assets. Both player-written whispers and the ready-made rumor menu work locally. Write up to 100 characters and preview the exact story before sending. Without inference, the story spreads with neutral meaning. Confirmed wording appears in dialogue, replay links and research exports; unsent input does not.
 
 The default game runs the real village simulation. `?fake=1` opens the UI fixture; `?renderer=stub` selects the plain development renderer. No account or API key is needed to play or write your own stories.
 
@@ -62,11 +62,11 @@ npm run build
 node .github/workflows/check-bundle.mjs
 ```
 
-These checks need no model service or AI credits. The build writes `apps/rumortown/dist`; the bundle gate allows at most 400,000 bytes gzipped for game assets. Run `npm run bench` for simulation timings. The optional API has a [local setup guide](docs/workspaces.md#api-worker); production setup is in [deployment](docs/deploy.md).
+These checks need no model service or AI credits. The build writes `apps/rumortown/dist`; the bundle gate allows at most 400,000 bytes gzipped for game assets. Run `npm run bench -- --no-write` for simulation timings. The optional API has a [local setup guide](docs/workspaces.md#api-worker); production setup is in [deployment](docs/deploy.md).
 
 ## For developers
 
-Open **More → For developers** in the game for a free local agent tour, or run `npm run agent:demo` from this checkout. The headless adapter exposes observe, move, approach, whisper and wait tools, with bounded actions and exact replay. `npm run --silent agent:serve` accepts JSON tool calls from your controller. See the [agent guide](docs/agents.md). The supplied planner runs locally and uses **$0 AI credits**.
+Open **More → For developers** in the game for a free local agent tour, or run `npm run agent:demo` from this checkout. The headless adapter exposes `observe`, `move`, `approach`, `whisper`, `whisperStory` and `wait`, with bounded actions and exact replay. `npm run --silent agent:serve` accepts JSON tool calls from your controller. See the [agent guide](docs/agents.md). The supplied planner runs locally and uses no inference credits.
 
 The **rumor library** adds 24 reusable stories in versioned JSON packs, loaded once with the game for all players. Choosing and spreading a library story uses no AI credits. The development command `npm run addon:draft` can preview a task or launch one coding-agent draft for a new story pack or behavior in an isolated worktree. Developer Codex usage is separate from the live AI budget. See [rumor and behavior add-ons](docs/rumor-addons.md).
 
@@ -143,6 +143,6 @@ Measured 21 October 2026 on Apple M4 Max, macOS arm64, Node 25.8.2; seed 731. Ea
 | A*, 1,000 reachable pairs | 0.0115 ms | 0.0667 ms | 19.2 ms | — |
 | Belief update, 100,000 calls | 0.0002 ms | 0.0005 ms | 28.7 ms | — |
 
-Run `npm run bench`. [Method and full results](bench/results.md). The synthetic 60-villager stress test has slower tail ticks; these historical measurements used the earlier 24-person cast. The current 36-person world has a larger map and different event history; those timings are not a benchmark of the expanded release.
+Run `npm run bench -- --no-write` for fresh timings without overwriting the historical report. [Method and full results](bench/results.md). The synthetic 60-villager stress test has slower tail ticks; these historical measurements used the earlier 24-person cast. The current 36-person world has a larger map and different event history; those timings are not a benchmark of the expanded release.
 
 Typed stories are now open-ended: they preserve exact wording, unknown actors and unverified events. A capped semantic AI call can help interpret social meaning, while local fallback and ongoing gossip remain playable without inference. See [open stories and the developer interface](docs/open-rumors.md).

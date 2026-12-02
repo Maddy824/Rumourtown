@@ -1,6 +1,6 @@
 # 37: Confirmation round handoff
 
-Implemented in `/Users/maddy/B2B/rumortown-phase0`, on `research/phase0`. No commits, staging, pushes, deployment, language-model loads, inference, or GPU training runs. The main checkout and its running benchmark were not modified. Shared teacher/results symlinks were read only. No dependency, simulation, replay pin, or `apps/` source changes.
+Implemented in `../rumortown-phase0`, on `research/phase0`. No commits, staging, pushes, deployment, language-model loads, inference, or GPU training runs. The main checkout and its running benchmark were not modified. Shared teacher/results symlinks were read only. No dependency, simulation, replay pin, or `apps/` source changes.
 
 ## What changed
 

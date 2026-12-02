@@ -35,7 +35,7 @@ At 360×640, CSS reserves a 136 px wide Whisper action at horizontal centre, a s
 
 Browser follow-up: visually inspect desktop and 360×640, actual text wrapping and atlas label crowding, hover/touch expansion, Show me and moving-villager arrival, timeline scrubbing and keyboard travel. Browser verification was attempted, but Vite could not bind `127.0.0.1:5194` (`listen EPERM`) and Chrome launch exited with `SIGABRT` under the sandbox. No screenshots or live keyboard results are claimed.
 
-Commit blocker: `git add --dry-run apps/rumortown/src/content/map/wayfinding.ts apps/rumortown/src/content/map/wayfinding.test.ts` failed with `Unable to create '/Users/maddy/B2B/rumortown/.git/index.lock': Operation not permitted`. The session grants read-only access to `.git`, and approval escalation is unavailable. No staging or commits were possible. The intended directory commits, after the passing verification, are:
+Commit blocker: `git add --dry-run apps/rumortown/src/content/map/wayfinding.ts apps/rumortown/src/content/map/wayfinding.test.ts` failed with `Unable to create './.git/index.lock': Operation not permitted`. The session grants read-only access to `.git`, and approval escalation is unavailable. No staging or commits were possible. The intended directory commits, after the passing verification, are:
 
 - `14: add district presentation data` for the two named files in `src/content/map/`.
 - `14: make the felt village legible` for the explicitly listed renderer files.

@@ -15,7 +15,7 @@ The public UI previews exact text, people, reputation effect, importance and any
 Example agent call:
 
 ```json
-{"tool":"whisperStory","arguments":{"listener":"mira","text":"someone killed tom"}}
+{"id":1,"tool":"whisperStory","arguments":{"listener":"mira","text":"someone killed tom"}}
 ```
 
 ## Research and limitations

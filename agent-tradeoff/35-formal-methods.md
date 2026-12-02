@@ -4,7 +4,7 @@ A thinking task. Do not edit code. Live web search is available for citations; u
 
 ## Read first
 
-`docs/research/research-plan-2026-10.md` (including "Corrections after cross-review"), `docs/research/finetune-study.md` (including the screening results table), `agent-tradeoff/reports/33-report.md` (the Phase 0 metric definitions, on branch `research/phase0`; the file is also at `/Users/maddy/B2B/rumortown-phase0/agent-tradeoff/reports/33-report.md`), `bench/slm/README.md`, `apps/rumortown/src/agentic/verifier.ts`, `bench/slm/strategies.ts`, `bench/slm/finetune/make-data.ts`.
+`docs/research/research-plan-2026-10.md` (including "Corrections after cross-review"), `docs/research/finetune-study.md` (including the screening results table), `agent-tradeoff/reports/33-report.md` (the Phase 0 metric definitions, on branch `research/phase0`; the file is also at `../rumortown-phase0/agent-tradeoff/reports/33-report.md`), `bench/slm/README.md`, `apps/rumortown/src/agentic/verifier.ts`, `bench/slm/strategies.ts`, `bench/slm/finetune/make-data.ts`.
 
 ## The problem
 

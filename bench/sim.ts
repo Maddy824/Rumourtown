@@ -8,7 +8,8 @@ import type { Dossier, Vec2 } from '../apps/rumortown/src/sim/types.js';
 // Bundle the real modules once, outside the timings. Node's type stripping does not resolve
 // the source tree's .js-to-.ts imports; Vite is already a development dependency of this repo.
 const output = await build({ configFile: false, logLevel: 'silent',
-  build: { ssr: 'bench/entry.ts', write: false, minify: false }, ssr: { noExternal: ['rumormind'] } });
+  build: { ssr: 'bench/entry.ts', write: false, minify: false },
+  ssr: { noExternal: ['rumormind'], resolve: { conditions: ['development', 'module', 'node'] } } });
 if (Array.isArray(output) || !('output' in output)) throw new Error('Expected a single benchmark bundle');
 const chunk = output.output.find(item => item.type === 'chunk');
 if (!chunk || chunk.type !== 'chunk') throw new Error('Missing benchmark bundle');
@@ -73,6 +74,6 @@ for (let tick = 0; tick < 100000; tick++) {
 }
 rows.push(`| BeliefLedger.hear, 100,000 calls | ${percentile(hearings, .5).toFixed(4)} ms | ${percentile(hearings, .95).toFixed(4)} ms | ${hearWall.toFixed(1)} ms | — |`);
 
-const report = `# Benchmarks\n\nMeasured 21 October 2026 on ${os.cpus()[0]?.model ?? os.arch()}, ${os.platform()} ${os.arch()}, Node ${process.version}. Seed 731.\n\n| Workload | Median per operation | p95 per operation | Total measured time | Game-minutes/second |\n|---|---:|---:|---:|---:|\n${rows.join('\n')}\n\nSimulation rows run the real map, authored talk, cast and engine for three full days with one opening whisper. The 60-person cast duplicates background villagers with unique IDs and shifted schedules. Bundle compilation and simulation setup are excluded; setup time is printed to stderr. A* totals include successful pairs only. Hearings reset the ledger every 100 calls; timing overhead is included and tiny measurements should be read as approximate. These are desktop CPU measurements, not phone rendering or Safari results. Run \`npm run bench\` to reproduce.\n`;
-writeFileSync(new URL('./results.md', import.meta.url), report);
+const report = `# Benchmarks\n\nMeasured ${new Date().toISOString().slice(0, 10)} on ${os.cpus()[0]?.model ?? os.arch()}, ${os.platform()} ${os.arch()}, Node ${process.version}. Seed 731.\n\n| Workload | Median per operation | p95 per operation | Total measured time | Game-minutes/second |\n|---|---:|---:|---:|---:|\n${rows.join('\n')}\n\nSimulation rows run the real map, authored talk, cast and engine for 2,700 ticks with one opening whisper. The 60-person cast duplicates background villagers with unique IDs and shifted schedules. Bundle compilation and simulation setup are excluded; setup time is printed to stderr. A* totals include successful pairs only. Hearings reset the ledger every 100 calls; timing overhead is included and tiny measurements should be read as approximate. These are desktop CPU measurements, not phone rendering or Safari results. Run \`npm run bench\` to reproduce.\n`;
+if (!process.argv.includes('--no-write')) writeFileSync(new URL('./results.md', import.meta.url), report);
 console.log(report);

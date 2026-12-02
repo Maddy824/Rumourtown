@@ -59,7 +59,7 @@ Actual browser verification could not run: Vite could not bind `127.0.0.1:5194` 
 Commits are blocked by the session's read-only `.git`. After the final passing checks, staging only the explicitly named API files failed with:
 
 ```text
-fatal: Unable to create '/Users/maddy/B2B/rumortown/.git/index.lock': Operation not permitted
+fatal: Unable to create './.git/index.lock': Operation not permitted
 ```
 
 No file was staged and no commit was created. Approval escalation is unavailable in this session. The existing commit attribution was checked and is `Madhav Sunil <94164709+Maddy824@users.noreply.github.com>`. Owner account steps remain: Cloudflare login/zone and Turnstile widget for both hosts, capped provider key, script execution, repository variables and deployment, browser checks above, and a separately authorized live eval. No launch or model-quality claim is made from stubbed tests.

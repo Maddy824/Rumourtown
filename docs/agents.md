@@ -1,15 +1,15 @@
 # Agents in RumorTown
 
-RumorTown has a local agent environment for testing movement and information sharing in a synthetic social world. It runs without network calls, an API key or AI credits. Townspeople use the authored simulation rules. A controller operates the traveller through five bounded tools.
+RumorTown has a local agent environment for testing movement and information sharing in a synthetic social world. It runs without network calls, an API key or inference credits. Townspeople use the authored simulation rules. A controller operates the traveller through six bounded tools.
 
 In the game, open **More → For developers → Try a local agent**. A local planner visits the square, old bridge, Eastbank market and community gardens. The persistent notice shows its destination and $0 credit usage. **Take over**, manual walking, writing a whisper or rewinding stops it. Pause and open sheets can hold the tour. It stops after four destinations or 600 game minutes. This is a simple scripted planner, not an LLM reasoning system.
 
 ## Run a complete example
 
-With Node 22 or later, from the repository root:
+With Node 22.12 or later in the 22.x line, or Node 24+, from the repository root (no separate library build needed):
 
 ```sh
-npm install
+npm ci
 npm run agent:demo
 npm run agent:replay -- .agent-runs/demo/actions.json
 ```
@@ -40,10 +40,13 @@ Send one JSON object per line to stdin; stdout returns one JSON response per lin
 | `approach` | `villagerId`, `ticks` | Follow a currently visible person, stopping near them or at the step limit; check `reached` |
 | `wait` | `ticks` | Advance the entire simulation, including any current walking route |
 | `whisper` | `listener`, `text`, `about`, `kind`, `severity` | Tell a sentence to someone within two tiles who is not its subject |
+| `whisperStory` | `listener`, `text` | Tell an awake person within two tiles an open story with neutral meaning |
 
 Whisper text is 1–100 characters after trimming and NFC normalization. Meaning is explicit: choose a supported category and severity 1, 2 or 3. The engine does not infer the sentence's meaning or truth. The returned `claimId` identifies its subsequent spread in research events.
 
-`wait` and `approach` accept 1–120 ticks per call. A run ends at 2,700 ticks or 2,000 successful mutating actions. Observations remain available afterward. Invalid requests return `ok: false` without changing the simulation. Starting a fresh process creates a fresh seed-731 environment.
+`whisperStory` accepts the same text length without category or subject fields. See [open stories](open-rumors.md).
+
+`wait` and `approach` accept 1–120 ticks per call. A run ends at 4,320 ticks (three days) or 2,000 successful mutating actions, whichever comes first. `observation.done` becomes `true` at either limit; observations and replay exports remain available afterward. Invalid requests return `ok: false` without changing the simulation. Starting a fresh process creates a fresh seed-731 environment.
 
 ## TypeScript adapter
 

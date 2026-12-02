@@ -1,5 +1,6 @@
-import { chromium } from '/Users/maddy/.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const browser = await chromium.launch({channel:'chrome',headless:true});
 const results = [];
 try {
@@ -18,7 +19,7 @@ try {
   const pause=page.getByRole('button',{name:'Pause',exact:true}); if(await pause.isVisible()) await pause.click();
   await page.waitForFunction(()=>{const c=document.querySelector('.rt-world');const p=c.getContext('2d').getImageData(100,100,1,1).data;return p[0]+p[1]+p[2]>0;});
   const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,night:document.querySelector('.district-banner')?.dataset.night,now:document.querySelector('.now-copy')?.textContent,tick:window.rumortown.sim.tick}));
-  await page.screenshot({path:`/Users/maddy/B2B/rumortown/agent-tradeoff/reports/22-${width===360?'phone':'desktop'}-night.png`});
+  await page.screenshot({path:fileURLToPath(new URL(`./22-${width===360?'phone':'desktop'}-night.png`, import.meta.url))});
   const whisper=page.getByRole('button',{name:/^Whisper/}).first();
   await whisper.click();
   const sheet=page.locator('.whisper'); await sheet.waitFor();

@@ -1,6 +1,6 @@
 # 33: Phase 0, make the SLM measurement valid
 
-You are working in a separate git worktree, `/Users/maddy/B2B/rumortown-phase0`, on branch `research/phase0`. Another Codex run is changing the game UI in the main checkout, and a GPU experiment is running there; never touch `/Users/maddy/B2B/rumortown`.
+You are working in a separate git worktree, `../rumortown-phase0`, on branch `research/phase0`. Another Codex run is changing the game UI in the main checkout, and a GPU experiment is running there; never touch `.`.
 
 Read first: `agent-tradeoff/CONTINUE.md` section 3; `docs/research/research-plan-2026-10.md` (Phase 0 and "Corrections after cross-review"); `agent-tradeoff/reports/30-strategy-review.md` ("Measurement problems to settle first", "Experimental rigour checklist"); `bench/slm/README.md`; `bench/slm/{types,probes,strategies,run,rescore}.ts`; `bench/slm/finetune/make-data.ts`; `apps/rumortown/src/agentic/verifier.ts` and `guard.ts`; `bench/slm/label/README.md`.
 

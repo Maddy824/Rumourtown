@@ -9,7 +9,7 @@ This folder is the work queue for Codex when the Claude session is unavailable. 
 From the repository root, on branch `build/village`:
 
 ```sh
-codex exec -s workspace-write -C /Users/maddy/B2B/rumortown \
+codex exec -s workspace-write -C . \
   -c model_reasoning_effort=high \
   "Read agent-tradeoff/01-integration.md and complete it exactly. Then write your report to agent-tradeoff/reports/01-report.md and finish with STATUS: DONE or STATUS: BLOCKED."
 ```

@@ -5,7 +5,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const output = await build({ configFile: false, logLevel: 'silent',
-  build: { ssr: 'apps/rumortown/src/agent/environment.ts', write: false, minify: false }, ssr: { noExternal: ['rumormind'] } });
+  build: { ssr: 'apps/rumortown/src/agent/environment.ts', write: false, minify: false },
+  ssr: { noExternal: ['rumormind'], resolve: { conditions: ['development', 'module', 'node'] } } });
 if (Array.isArray(output) || !('output' in output)) throw new Error('Expected one agent bundle.');
 const chunk = output.output.find(c => c.type === 'chunk');
 if (!chunk) throw new Error('Agent bundle missing.');

@@ -33,9 +33,10 @@ export function createAgentEnvironment(seed = 731) {
   const world = { ...createWorld(villageMap), createMover };
   const sim = createSimulation({ seed, cast, claims, world, talk: createTalk(cast), days: 3 });
   const actions: AgentAction[] = [];
+  const done = () => sim.tick >= AGENT_LIMITS.ticks || actions.length >= AGENT_LIMITS.actions;
   function observe() {
     const s = sim.snapshot();
-    return copy({ tick: sim.tick, done: sim.tick >= AGENT_LIMITS.ticks, actionsRemaining: AGENT_LIMITS.actions - actions.length,
+    return copy({ tick: sim.tick, done: done(), actionsRemaining: AGENT_LIMITS.actions - actions.length,
       player: s.player, creditsUsedUsd: 0,
       nearby: s.villagers.filter(v => world.distance(v.pos, s.player.pos) <= AGENT_LIMITS.viewRadius && world.lineOfSight(s.player.pos, v.pos))
         .map(v => ({ id: v.id, name: v.name, pos: v.pos, activity: v.activity, canWhisper: v.activity !== 'sleep' && world.distance(v.pos, s.player.pos) <= 2,
@@ -49,7 +50,7 @@ export function createAgentEnvironment(seed = 731) {
     const fields = spec.inputSchema.required;
     if (Object.keys(args).some(k => !fields.includes(k)) || fields.some(k => !Object.hasOwn(args, k))) return fail('Supply exactly the documented arguments.');
     if (tool === 'observe') return { ok: true as const, observation: observe() };
-    if (sim.tick >= AGENT_LIMITS.ticks || actions.length >= AGENT_LIMITS.actions) return fail('This run has reached its limit. Start a new environment.');
+    if (done()) return fail('This run has reached its limit. Start a new environment.');
     if ((tool === 'wait' || tool === 'approach') &&
         (typeof args.ticks !== 'number' || !Number.isInteger(args.ticks) || args.ticks < 1 || args.ticks > AGENT_LIMITS.stepsPerCall)) return fail('ticks must be an integer from 1 to 120.');
     let reached: boolean | undefined;

@@ -1,5 +1,6 @@
-import { chromium } from '/Users/maddy/.npm/_npx/9833c18b2d85bc59/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const results=[];
 const assert=(test,msg)=>{if(!test)throw Error(msg);};
@@ -28,7 +29,7 @@ try{
   assert(!at.overflow,'phone overflow');assert(at.panel.bottom<=at.postbox.top,'dialogue overlaps whisper');
   assert(at.speakers.every(p=>p.y<at.panel.top&&p.y>70&&p.x>0&&p.x<width),'panel covers speakers');
   await page.waitForTimeout(1000);assert(await page.evaluate(()=>window.rumortown.sim.tick)===78,'Next beat advanced after stop');
-  await page.screenshot({path:`/Users/maddy/B2B/rumortown/agent-tradeoff/reports/21-${width}x${height}-beat.png`});
+  await page.screenshot({path:fileURLToPath(new URL(`./21-${width}x${height}-beat.png`, import.meta.url))});
   await page.getByRole('button',{name:'Story',exact:true}).click();
   await page.locator('.beat-script summary').first().click();
   const script=await page.locator('.beat-script[open]').first().innerText();assert(script.includes('Mira')&&script.includes('Good.'),'rail must expose full greeting');

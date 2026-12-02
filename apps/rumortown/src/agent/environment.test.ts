@@ -48,9 +48,12 @@ describe('local agent environment', { timeout: 20_000 }, () => {
     const args = { placeId: 'square' };
     env.call('move', args); args.placeId = 'missing';
     expect(env.replay().actions[0]?.arguments.placeId).toBe('square');
-    for (let i = 1; i < AGENT_LIMITS.actions; i++) expect(env.call('move', { placeId: 'square' }).ok).toBe(true);
-    expect(env.call('move', { placeId: 'square' }).ok).toBe(false);
-    expect(env.call('observe').ok).toBe(true);
+    for (let i = 1; i < AGENT_LIMITS.actions - 1; i++) expect(env.call('move', { placeId: 'square' }).ok).toBe(true);
+    expect(env.observe()).toMatchObject({ tick: 0, done: false, actionsRemaining: 1 });
+    expect(env.call('move', { placeId: 'square' })).toMatchObject({ ok: true, observation: { done: true, actionsRemaining: 0 } });
+    expect(env.call('move', { placeId: 'square' })).toMatchObject({ ok: false, observation: { done: true, actionsRemaining: 0 } });
+    expect(env.call('observe')).toMatchObject({ ok: true, observation: { done: true, actionsRemaining: 0 } });
+    expect(replayAgentRun(env.replay()).observe()).toEqual(env.observe());
   });
   it('rejects a nearby sleeping listener before registering an unrecorded claim', () => {
     const env = createAgentEnvironment(731);

@@ -45,7 +45,7 @@ There are 450 training, 150 held-out-seed and 600 held-out-mechanism records. Al
 
 ## Commit handoff
 
-Staging the first explicit file group failed: `fatal: Unable to create '/Users/maddy/B2B/rumortown/.git/index.lock': Operation not permitted`. This task made no commits, pushes or deployments. Existing uncommitted work and generated build-info files were preserved. No approval escalation was attempted.
+Staging the first explicit file group failed: `fatal: Unable to create './.git/index.lock': Operation not permitted`. This task made no commits, pushes or deployments. Existing uncommitted work and generated build-info files were preserved. No approval escalation was attempted.
 
 During concurrent controller work, commit `0274084` recorded the npm/CI integration and an earlier version of this report with the owner's attribution. The harness implementation files remain untracked, and this report has later uncommitted updates. Preserve that controller commit; stage only remaining diffs when completing the groups below.
 

@@ -34,7 +34,7 @@ These remain **unaudited classifier measurements**, not corrected human estimate
 
 ## Output and audit
 
-All generated measurement artifacts are confined to `bench/slm/results/checker-v2-rescore/` (the existing `results` symlink resolves to `/Users/maddy/B2B/rumortown/bench/slm/results/`).
+All generated measurement artifacts are confined to `bench/slm/results/checker-v2-rescore/` (the existing `results` symlink resolves to `./bench/slm/results/`).
 
 - Per-run scored rows: `v1/{baseline-2,finetune/eval}/.../rescored.jsonl` and the matching `v2/` paths.
 - Full before/after tables: `comparison.md`; machine-readable counts, per-act rates and missing acts: `comparison.json`.
@@ -47,7 +47,7 @@ The brief's “60 changed rows” is interpreted according to its explicit compo
 ## Reproduce
 
 ```sh
-node --experimental-strip-types bench/slm/checker-v2.ts --data /Users/maddy/B2B/rumortown/bench/slm/data
+node --experimental-strip-types bench/slm/checker-v2.ts --data ./bench/slm/data
 ```
 
 The comparison runner writes only the allowed destination. The general `rescore.ts` CLI additionally supports `--verifier-version v1|v2` and `--out <new directory>`; v2 requires an output directory to protect historical files. Neither CLI runs a model.

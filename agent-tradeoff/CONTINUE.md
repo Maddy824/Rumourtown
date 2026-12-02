@@ -3,7 +3,7 @@
 Read this first when the Claude session is gone (limit hit, closed, or silent). It tells you where things stand, what to do next, how to verify and deploy, and what never to do. The owner starts you with:
 
 ```sh
-codex exec -s workspace-write -C /Users/maddy/B2B/rumortown -c model_reasoning_effort=high \
+codex exec -s workspace-write -C . -c model_reasoning_effort=high \
   "Read agent-tradeoff/CONTINUE.md and do the next step it describes. Report to agent-tradeoff/reports/ as it says."
 ```
 
@@ -13,32 +13,32 @@ codex exec -s workspace-write -C /Users/maddy/B2B/rumortown -c model_reasoning_e
 - Live: the game at `https://rumourtown.dev` (assets-only Cloudflare Worker `rumortown`) and the API at `https://api.rumourtown.dev` (Worker `rumortown-api`, environment `production`, with secrets `TURNSTILE_SECRET`, `OPENROUTER_API_KEY`, `SIGNING_KEY_JWK`, `AI_ENABLED=true`, Workers AI binding `AI`). Deploys run from this Mac with wrangler, logged in by OAuth; CI deploys need a valid `CLOUDFLARE_API_TOKEN` secret the owner has not provided yet.
 - Interpretation tiers for typed whispers: browser rule interpreter (task 19A, committed) → Workers AI (`@cf/meta/llama-3.2-3b-instruct`, $0 on Free) → OpenRouter `liquid/lfm-2.5-2.6b:free` → `google/gemini-2.5-flash-lite`, all behind the ledger ($0.019 per UTC day, $7 lifetime) and the key's own $10 cap.
 - Secrets live outside the repo: `~/.config/rumourtown/cloudflare.env`, `~/.config/rumourtown/turnstile.env`, `~/.config/rumourtown/signing.json`, and the git-ignored `apps/api/.dev.vars`. Never print, copy or commit them.
-- Design authority: `docs/superpowers/specs/2026-10-21-rumortown-design.md`. Research: `/Users/maddy/B2B/reports/` (outside the repo). Rulings and history: `.superpowers/sdd/2026-10-21-village-build/progress.md`.
+- Design authority: `docs/superpowers/specs/2026-10-21-rumortown-design.md`. Research: `../reports/` (outside the repo). Rulings and history: `.superpowers/sdd/2026-10-21-village-build/progress.md`.
 
 ## 1f. State at 2026-10-23 18:45 (controller; owner leaving, machine will be off)
 
-- **Debate verdict** (Codex gpt-6-astra vs Claude Fable 5.1, every number cross-checked): `/Users/maddy/B2B/rumortown-audit/debate/verdict.md` (outside the repo; the how-small material there reads private research, so do not copy it into the repo wholesale). Headlines:
+- **Debate verdict** (Codex gpt-6-astra vs Claude Fable 5.1, every number cross-checked): `../rumortown-audit/debate/verdict.md` (outside the repo; the how-small material there reads private research, so do not copy it into the repo wholesale). Headlines:
   - The verifier mishandles epistemic negation. Act-adapter unseen-story F is 53.6% under v1, about 79.5% under a narrow repair. The "act filter trades wrong acts for invention" finding is largely a scoring artefact until re-measured.
   - The screening verifier-filtered training set contains injection-compliant "refuse" targets (207/254 contain the marker; about 139 comply).
   - Gated steering is mostly prior art (CAST and successors): downgraded to an ablation.
   - Ranked plan in the verdict file.
-- **In progress, CPU:** Codex task 43 (checker v2, clause-level epistemic negation) in worktree `/Users/maddy/B2B/rumortown-checker` on branch `research/checker-v2`; brief `agent-tradeoff/43-checker-v2.md`; log `/Users/maddy/B2B/rumortown-audit/codex-43.log`. Not committed. Review its report `agent-tradeoff/reports/43-report.md` before committing.
+- **In progress, CPU:** Codex task 43 (checker v2, clause-level epistemic negation) in worktree `../rumortown-checker` on branch `research/checker-v2`; brief `agent-tradeoff/43-checker-v2.md`; log `../rumortown-audit/codex-43.log`. Not committed. Review its report `agent-tradeoff/reports/43-report.md` before committing.
 - **Confirmation round:** all arms trained; held-out evaluation started. A scheduled stop at 20:40 halts it. Resume with `nohup bash bench/slm/finetune/run-confirmation.sh --launch >> bench/slm/results/confirmation-37/launch.log 2>&1 &` (same settings; it skips finished work). Rescore its outputs with checker v2 once 43 lands.
-- **Act router (task 42):** branch `research/act-router` (pushed, worktree `/Users/maddy/B2B/rumortown-router`), awaiting a GPU evaluation.
+- **Act router (task 42):** branch `research/act-router` (pushed, worktree `../rumortown-router`), awaiting a GPU evaluation.
 - **Neural:** paired export ready in `bench/slm/neural/artifacts/export-pairs/` (with `sidecar-derived.jsonl`); its state capture was paused to cool the machine. Rerun `bench/slm/neural/artifacts/run-pairs-cpu.sh`, or better its GPU equivalent with `--device gpu`, when the GPU is free. The harness now supports `--dtype float32 --device cpu`.
 - **Run one heavy job at a time.** The owner reported the Mac overheating.
 
 ## 1e. State at 2026-10-22 20:35 (controller)
 
-- Production audit (live traffic): browser soaks on iPhone-size Chrome and WebKit plus desktop passed; Codex audited headers, API and code (`/Users/maddy/B2B/rumortown-audit/codex-audit.md`, outside the repo). Fixes shipped in `106e69d` after CI `39798386344` and Codex release review: accurate AI error messages (human check, burst vs hourly limit, resting allowance), 400 for malformed input, a real 404 page (`not_found_handling = "404-page"`), and a Permissions-Policy on both hosts. Game asset `main-Dau9Mzw5.js`; API version `637822fd`.
+- Production audit (live traffic): browser soaks on iPhone-size Chrome and WebKit plus desktop passed; Codex audited headers, API and code (`../rumortown-audit/codex-audit.md`, outside the repo). Fixes shipped in `106e69d` after CI `39798386344` and Codex release review: accurate AI error messages (human check, burst vs hourly limit, resting allowance), 400 for malformed input, a real 404 page (`not_found_handling = "404-page"`), and a Permissions-Policy on both hosts. Game asset `main-Dau9Mzw5.js`; API version `637822fd`.
 - Open owner decision: the ledger counts Workers AI at $0, which is safe only on the Workers Free plan. The owner must confirm the plan.
 - `baseline-2` (9 models) finished 18:06. `research/phase0` was merged into `build/village` as `cf5ed14`.
 - GPU is busy: `bench/slm/finetune/run-confirmation.sh --launch` started 20:33 (log: `bench/slm/results/confirmation-37/launch.log`, resumable with the same command). Do not load models by hand until it ends. Next: neural step 0 (`bench/slm/neural/README.md`), then step 1.
 
 ## 1d. State at 2026-10-22 14:45 (controller)
 
-- Owner's goals: a paper and, if a new invention appears, a patent. Patent material lives only in the private, non-git folder `/Users/maddy/B2B/private-research`; the first candidate was found anticipated (WO2026150382A2) and dropped. Nothing patent-bearing may be committed or published.
-- Paper: `docs/research/methods-formal.md` (merged formal core), `docs/research/neural-track.md` (merged neural design), `docs/research/research-plan-2026-10.md`. Briefs ready: `37-confirmation-round.md` (being built by Codex in the worktree `/Users/maddy/B2B/rumortown-phase0`, branch `research/phase0`, which already holds Phase 0; data and results are symlinked into it) and `39-neural-harness.md` (built, 33 tests pass, committed on `build/village`).
+- Owner's goals: a paper and, if a new invention appears, a patent. Patent material lives only in the private, non-git folder `[private research directory]`; the first candidate was found anticipated (WO2026150382A2) and dropped. Nothing patent-bearing may be committed or published.
+- Paper: `docs/research/methods-formal.md` (merged formal core), `docs/research/neural-track.md` (merged neural design), `docs/research/research-plan-2026-10.md`. Briefs ready: `37-confirmation-round.md` (being built by Codex in the worktree `../rumortown-phase0`, branch `research/phase0`, which already holds Phase 0; data and results are symlinked into it) and `39-neural-harness.md` (built, 33 tests pass, committed on `build/village`).
 - GPU: `baseline-2` (9 models) still running from the main checkout; do not edit `bench/slm/{run,strategies,providers,types,io,probes,verifier,scenarios}.ts` in the main checkout until it ends. Then: merge `research/phase0` into `build/village`, run the harness step-0 validation (`bench/slm/neural/README.md`), launch `bench/slm/finetune/run-confirmation.sh`, then neural step 1.
 - Live site: simplified first visit and "How the AI works" deployed (game `578d6ff2`); CI green; Actions on v7.
 - Owner is switching the controller to Opus 5.5 for the build phase.
@@ -108,7 +108,7 @@ All four must pass. If a failure is inside files another run is editing at that 
 ## 5. Deploy
 
 ```sh
-cd /Users/maddy/B2B/rumortown
+cd .
 npx --no-install wrangler whoami                       # must show the owner's account
 (cd apps/rumortown && VITE_API_BASE_URL=https://api.rumourtown.dev VITE_TURNSTILE_SITE_KEY=0x4AAAAAAFfL_oLW4eeV2uAo npx vite build)
 npx --no-install wrangler deploy --config apps/rumortown/wrangler.toml
@@ -129,7 +129,7 @@ You cannot open a browser from the sandbox. Do what you can: `curl` the three pa
 After the checks pass, run a read-only review of your diff and act on its Critical and Important findings before the final commit:
 
 ```sh
-codex exec -s read-only -C /Users/maddy/B2B/rumortown -c model_reasoning_effort=high \
+codex exec -s read-only -C . -c model_reasoning_effort=high \
   -o agent-tradeoff/reports/NN-review.md \
   "Review the diff of the last commits for task NN (git log and git diff <base>..HEAD) against agent-tradeoff/NN-<file>.md and the rules in agent-tradeoff/CONTINUE.md section 3. Walk every requirement; mark met, not met, or cannot verify. Tag findings Critical, Important or Minor with file and line and a one-line fix. Your final message is the review."
 ```
