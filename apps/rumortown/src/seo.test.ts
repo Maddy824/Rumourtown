@@ -44,7 +44,8 @@ describe.each(['source', 'build'] as const)('%s HTML', location => {
     const csp: string = global.split('Content-Security-Policy: ')[1]!.split('\n')[0]!;
     const directives = Object.fromEntries(csp.split(';').map(part => { const [name, ...sources] = part.trim().split(/\s+/u); return [name, sources]; }));
     expect(directives['default-src']).toEqual(["'self'"]);
-    expect(directives['script-src']).toEqual(["'self'", 'https://challenges.cloudflare.com', 'https://static.cloudflareinsights.com']);
+    const mysteryHash = read(location === 'source' ? 'public/mystery.html' : 'mystery.html').match(/script-src '(sha256-[^']+)'/)![1]!;
+    expect(directives['script-src']).toEqual(["'self'", 'https://challenges.cloudflare.com', 'https://static.cloudflareinsights.com', "'" + mysteryHash + "'"]);
     expect(directives['connect-src']).toEqual(["'self'", 'https://api.rumourtown.dev', 'https://challenges.cloudflare.com', 'https://cloudflareinsights.com']);
     expect(directives['frame-src']).toEqual(['https://challenges.cloudflare.com']);
     expect(directives['img-src']).toEqual(["'self'", 'data:', 'blob:']);

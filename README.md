@@ -16,6 +16,16 @@ Under “More”, the “Notebook” exports synthetic observations as JSON/CSV 
 
 ![Rumourtown's expanded village with two bridges, Eastbank homes, woodland paths and a focused rumor trail.](docs/images/village-v3.png)
 
+## Solve a mystery: The missing loaf
+
+![Evidence board for the missing loaf case, with accounts traced to a shared origin](docs/mystery-mode.png)
+
+Choose **Solve a mystery** on the welcome screen or in the village menu. Tom is accused of taking bread. Spend up to four questions with eight fictional villagers, trace their accounts on the evidence board, and cite the evidence for your verdict. Reports that sound independent may share a recorded origin; a remembered source is not proof that the story is true.
+
+The case is a fixed snapshot of the ordinary simulation (seed 731, tick 160). It runs entirely offline. Open [the standalone case file](apps/rumortown/public/mystery.html) in a browser, or run `npm run dev` and visit `http://localhost:5180/mystery.html`. The village remains the default experience.
+
+To regenerate the standalone file after changes to the case, run `MYSTERY_UPDATE=1 npm test -- apps/rumortown/src/content/cases/mystery-demo.test.ts`. The tests check that the committed file matches the engine, client and template and has no external resources.
+
 ## Engineering at a glance
 
 - **Deterministic simulation:** seeded randomness, fixed-order maths and stable updates keep the same pinned raw replay hash across supported Node versions and browsers. The simulation owns schedules, actions and belief changes.

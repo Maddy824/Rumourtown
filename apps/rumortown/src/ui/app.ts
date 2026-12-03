@@ -535,7 +535,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps): AppHandle {
     threadsBtn.setAttribute('aria-pressed', String(threadsOn && !focus.paused));
   }
   const tools = createTools({ layers, actions: {
-    play: [shareBtn], settings: [...(deps.music?.available ? [musicButton] : []), ...watchingButtons()], curious: [researchBtn],
+    play: [shareBtn, h('button', { class: 'button button-quiet', type: 'button', onclick: () => { window.location.href = 'mystery.html'; } }, 'Solve a mystery')], settings: [...(deps.music?.available ? [musicButton] : []), ...watchingButtons()], curious: [researchBtn],
   }, onAgent: startAgent,
     onReplayArrival: () => { void replayArrival(); }, onOpenChange: open => {
     heldKeys.clear();

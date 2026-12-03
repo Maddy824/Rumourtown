@@ -166,6 +166,7 @@ it('the short welcome has one primary rumor action and a quiet exploration dismi
   expect(showMe).toHaveBeenCalledOnce(); expect(guide.el.hidden).toBe(true);
   expect(root.querySelectorAll('.button-primary')).toHaveLength(1);
   expect(root.querySelector('.button-primary')!.textContent).toBe('Start a rumor');
+  expect(root.querySelectorAll('button').some(button => button.textContent === 'Solve a mystery')).toBe(true);
 });
 
 it('hides village beats until the accessible story toggle is selected', () => {

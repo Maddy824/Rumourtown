@@ -315,10 +315,10 @@ export function createSimulation(opts: SimulationOptions): Simulation {
     registerClaim,
     step,
     snapshot,
-    inspect(id: VillagerId): Inspection {
+    inspect(id: VillagerId, includeEvidence = false): Inspection {
       const a = ctx.byId.get(id);
       if (!a) throw new Error(`unknown villager ${id}`);
-      return inspectAgent(ctx, a);
+      return inspectAgent(ctx, a, includeEvidence);
     },
     whisper(listener, claimId) {
       const ok = whisper(ctx, listener, claimId, false);

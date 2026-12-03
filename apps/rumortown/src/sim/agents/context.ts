@@ -133,6 +133,7 @@ export interface Conversation {
 }
 
 export interface ChainEntry {
+  holder: VillagerId;
   tick: Tick;
   text: string;
   evidence: Provenance;

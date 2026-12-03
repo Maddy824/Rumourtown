@@ -11,7 +11,7 @@ import { joinConversation, startConversation, tickConversations } from './conver
 import { judgeDay } from './endings.js';
 import { exposeStranger } from './exposure.js';
 import { correctBelief, hearFrom, hearFromStranger, seeClaim } from './hearing.js';
-import { chainFor, inspectAgent } from './inspect.js';
+import { chainFor, inspectAgent, inspectEvidence } from './inspect.js';
 import { MoodState } from './mood.js';
 import { createMover } from './mover.js';
 import { freshNeeds } from './needs.js';
@@ -265,6 +265,28 @@ describe('round 1 regressions', () => {
     expect(chainFor(ctx, mira, harmful.id)).toContain('Mira saw it at 06:05');
     ctx.tick = 11; hearFrom(ctx, mira, ada, harmful, false);
     expect(chainFor(ctx, ada, harmful.id)).toEqual([...expected, 'Mira saw it at 06:05', 'The stranger told Mira at 06:07', 'Mira told Ada at 06:11']);
+  });
+
+  it('keeps structured transmission steps separate from an origin forgotten later', () => {
+    const base = fixture();
+    const ctx: Ctx = { ...base, tuning: { ...DEFAULT_TUNING, attributionPassRate: 1 }, rng: () => 0 };
+    const mira = agent(ctx, 'mira');
+    const ada = { ...agent(ctx, 'ada'), ledger: new BeliefLedger('ada', () => 0) };
+    ctx.tick = 1; hearFromStranger(ctx, mira, harmful);
+    ctx.tick = 2; hearFrom(ctx, mira, ada, harmful, false);
+    const before = inspectEvidence(ctx, ada, harmful.id);
+    expect(before[0]).toMatchObject({
+      rememberedOrigin: 'stranger',
+      step: { kind: 'heard', holder: 'ada', source: 'mira', tick: 2 },
+      trail: [{ kind: 'heard', holder: 'mira', source: 'stranger', tick: 1 }],
+    });
+    mira.ledger.see(harmful, ctx.claims, 2); // Same tick, but after the transmission.
+    ctx.tick = 3; ada.ledger.forget(ctx.tick);
+    const after = inspectEvidence(ctx, ada, harmful.id);
+    expect(after[0]!.rememberedOrigin).toBe('mira');
+    expect(after[0]!.trail).toEqual(before[0]!.trail);
+    expect(before[0]!.rememberedOrigin).toBe('stranger'); // Prior inspection is detached.
+    expect(inspectEvidence(ctx, mira, harmful.id).at(-1)!.step).toMatchObject({ kind: 'saw', holder: 'mira' });
   });
 
   it('hearsay alternatives do not expose the stranger, while a public first-hand account does', () => {

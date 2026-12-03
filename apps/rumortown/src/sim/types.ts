@@ -355,6 +355,23 @@ export interface WorldSnapshot {
   threads: ThreadLink[];
 }
 
+/** A recorded step in an inspected claim's transmission history. */
+export interface EvidenceStep {
+  tick: Tick;
+  kind: 'heard' | 'saw';
+  holder: VillagerId;
+  source: string;
+  text: string;
+}
+
+export interface EvidenceReport {
+  step: EvidenceStep;
+  /** The origin as currently remembered, not necessarily the actual origin. */
+  rememberedOrigin: string;
+  /** Steps recorded at the time of transmission, not later knowledge of the speaker. */
+  trail: EvidenceStep[];
+}
+
 export interface BeliefView {
   claimId: ClaimId;
   text: string;
@@ -362,6 +379,7 @@ export interface BeliefView {
   /** Plain-English chain, oldest first, e.g. "The stranger told Mira at 09:12", "Mira told Ben at 10:30". */
   chain: string[];
   independentSources: number;
+  evidence?: EvidenceReport[];
 }
 
 export interface RelationView {
@@ -405,7 +423,7 @@ export interface Simulation {
   /** Advance one game-minute. Deterministic. */
   step(): void;
   snapshot(): WorldSnapshot;
-  inspect(id: VillagerId): Inspection;
+  inspect(id: VillagerId, includeEvidence?: boolean): Inspection;
   /** Add a claim before whispering it. Existing ids cannot be replaced. */
   registerClaim(claim: GameClaim): void;
   /** Whisper at the current tick. Returns false when the player is not within two tiles of the listener. */

@@ -23,7 +23,8 @@ export function createOpening(layers: Layers, startRumor: () => void, showGuide:
       h('div', { class: 'card-actions' }, next),
       h('div', { class: 'opening-links' },
         h('button', { class: 'text-button', type: 'button', onclick: close }, 'Explore on my own'),
-        h('button', { class: 'text-button', type: 'button', onclick: () => { close(); showGuide(); } }, 'How to play'))));
+        h('button', { class: 'text-button', type: 'button', onclick: () => { close(); showGuide(); } }, 'How to play'),
+        h('button', { class: 'text-button', type: 'button', onclick: () => { window.location.href = 'mystery.html'; } }, 'Solve a mystery'))));
   return { el, close, show(force = false) {
     if (!force && !claimOpening(() => window.localStorage)) return;
     el.hidden = false;
