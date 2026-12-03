@@ -29,7 +29,7 @@ for (const villager of data.villagers) {
   for (const [topic, title] of [['accusation', 'Trace the accusation'], ['account', 'Ask about the bread']] as const) {
     const id = villager.id + ':' + topic;
     const button = el('button', title); button.type = 'button';
-    button.setAttribute('aria-label', title + ' — ' + villager.name);
+    button.setAttribute('aria-label', title + ' for ' + villager.name);
     button.addEventListener('click', () => {
       const next = question(data, state, id);
       if (next === state) return;
@@ -49,22 +49,22 @@ function updateSubmit() {
 function makeCard(card: CaseCard, index: number) {
   const article = el('article', '', 'evidence'); article.id = 'card-' + card.id; article.tabIndex = -1;
   const meta = el('div', '', 'evidence-meta');
-  meta.append(el('span', 'E' + (index + 1), 'index'), el('span', label(card), 'eyebrow'));
-  article.append(meta, el('h3', person(card.person)));
+  meta.append(el('span', 'E' + (index + 1), 'index'), el('span', label(card), 'metadata'));
+  article.append(el('h3', person(card.person)), meta);
   const report = card.report;
   if (!report) article.append(el('p', 'No recorded account on this question.', 'muted'));
   else {
     const origin = roots(report);
     const direct = report.step.kind === 'saw';
     const missing = !direct && (origin.length !== 1 || report.rememberedOrigin !== origin[0]);
-    article.append(el('span', direct ? (report.step.tick === 0 ? 'Firsthand · participant' : 'Firsthand · observation') : missing ? 'Hearsay · source memory uncertain' : 'Hearsay', 'tag ' + (direct ? 'direct' : 'hearsay')));
+    article.append(el('span', direct ? (report.step.tick === 0 ? 'Firsthand participant account' : 'Firsthand observation') : missing ? 'Hearsay (source memory uncertain)' : 'Hearsay', 'tag ' + (direct ? 'direct' : 'hearsay')));
     article.append(el('p', card.claim ?? '', 'claim'));
     article.append(el('p', direct ? (report.step.tick === 0 ? 'Direct account from a participant, recorded as firsthand knowledge in the village dossier.' : 'Direct observation recorded by the simulation.') : 'Heard from ' + person(report.step.source) + '.', 'muted'));
     if (origin.length !== 1) article.append(el('p', origin.length ? 'Multiple recorded roots; independence is uncertain.' : 'Incomplete recorded trail; origin unknown.', 'muted'));
     if (!direct) article.append(el('p', 'Remembered attribution: ' + person(report.rememberedOrigin) + '. ' +
       (missing ? 'Earlier origin not reliably remembered (forgotten, distorted or never passed on).' : 'This matches the recorded root.'), 'muted'));
     const details = el('details');
-    details.append(el('summary', 'Recorded trail · ' + (report.trail.length + 1) + ' steps'));
+    details.append(el('summary', 'Recorded trail: ' + (report.trail.length + 1) + ' steps'));
     const list = el('ol', '', 'trail');
     for (const step of [...report.trail, report.step]) list.append(el('li', step.text));
     details.append(list); article.append(details);
@@ -72,7 +72,7 @@ function makeCard(card: CaseCard, index: number) {
   const cite = el('label', '', 'cite'); const check = el('input'); check.type = 'checkbox';
   check.checked = citations.has(card.id); check.disabled = !!state.verdict;
   check.addEventListener('change', () => { if (check.checked) citations.add(card.id); else citations.delete(card.id); updateSubmit(); });
-  cite.append(check, el('span', 'Cite E' + (index + 1) + ' · ' + person(card.person) + ' — ' + label(card))); article.append(cite);
+  cite.append(check, el('span', 'Cite E' + (index + 1) + ': ' + person(card.person) + ', ' + label(card))); article.append(cite);
   return article;
 }
 function render() {
@@ -102,10 +102,10 @@ function render() {
   for (const [key, items] of grouped) {
     const [topic, origin] = key.split('|') as [string, string];
     const group = el('div', '', 'origin');
-    group.append(el('p', (topic === 'accusation' ? 'Accusation' : 'Bread account') + ' · recorded root', 'eyebrow'));
+    group.append(el('p', (topic === 'accusation' ? 'Accusation' : 'Bread account') + ' recorded root', 'metadata'));
     group.append(el('strong', person(origin), 'origin-root'));
     const branches = el('ul', '', 'branches');
-    for (const {card, index} of items) branches.append(el('li', 'E' + (index + 1) + ' · ' + person(card.person) + (card.report!.step.kind === 'saw' ? ' (firsthand)' : ' via ' + person(card.report!.step.source))));
+    for (const {card, index} of items) branches.append(el('li', 'E' + (index + 1) + ': ' + person(card.person) + (card.report!.step.kind === 'saw' ? ' (firsthand)' : ' via ' + person(card.report!.step.source))));
     group.append(branches, el('p', items.length > 1 ? items.length + ' reports, one recorded root. Not independent corroboration.' : 'One collected report; independence not established.', 'muted'));
     groups.append(group);
   }
@@ -124,8 +124,8 @@ form.addEventListener('submit', event => {
   form.querySelectorAll<HTMLInputElement>('input').forEach(input => { input.disabled = true; });
   render();
   result.hidden = false;
-  result.replaceChildren(el('p', 'Case closed', 'eyebrow'), el('h2', assessment.grade === 'supported' ? 'A well-supported verdict' : assessment.grade === 'cautious' ? 'A cautious verdict' : 'Evidence does not support the verdict'),
-    el('p', assessment.explanation), el('p', 'What happened in this fictional case: ' + data.resolution));
+  result.replaceChildren(el('h2', assessment.grade === 'supported' ? 'A well-supported verdict' : assessment.grade === 'cautious' ? 'A cautious verdict' : 'Evidence does not support the verdict'),
+    el('p', 'Case closed. ' + assessment.explanation), el('p', 'What happened in this fictional case: ' + data.resolution));
   result.focus();
 });
 reset.addEventListener('click', () => {

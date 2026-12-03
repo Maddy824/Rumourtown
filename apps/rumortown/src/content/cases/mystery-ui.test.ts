@@ -68,17 +68,17 @@ describe('committed mystery UI', () => {
     expect(get('result').hidden).toBe(true);
     expect(get('result').textContent).toBe('');
     expect(get('submit').disabled).toBe(true);
-    ask('Trace the accusation — Rosa');
-    expect(get('notebook').textContent).toContain('Hearsay · source memory uncertain');
+    ask('Trace the accusation for Rosa');
+    expect(get('notebook').textContent).toContain('Hearsay (source memory uncertain)');
     expect(get('notebook').textContent).not.toContain('Tom took bread to Ada');
     expect(get('card-rosa:accusation').focused).toBe(true);
-    expect(button('Trace the accusation — Rosa').disabled).toBe(true);
+    expect(button('Trace the accusation for Rosa').disabled).toBe(true);
     click(get('back-to-questions'));
-    expect(button('Trace the accusation — Mira').focused).toBe(true);
-    ask('Trace the accusation — Sol');
+    expect(button('Trace the accusation for Mira').focused).toBe(true);
+    ask('Trace the accusation for Sol');
     expect(get('groups').textContent).toContain('2 reports, one recorded root');
-    ask('Ask about the bread — Ada');
-    expect(get('notebook').textContent).toContain('Firsthand · participant');
+    ask('Ask about the bread for Ada');
+    expect(get('notebook').textContent).toContain('Firsthand participant account');
     for (const id of ['rosa:accusation','sol:accusation','ada:account']) cite(id);
     decide('dismiss');
     expect(get('result').hidden).toBe(false);
@@ -95,14 +95,14 @@ describe('committed mystery UI', () => {
 
   it('charges for empty leads, stops at four questions and accepts justified uncertainty', () => {
     const {get, ask, cite, decide, forbidden} = play();
-    ask('Trace the accusation — Fen');
-    ask('Trace the accusation — Ada');
-    ask('Trace the accusation — Tom');
-    ask('Trace the accusation — Wren');
+    ask('Trace the accusation for Fen');
+    ask('Trace the accusation for Ada');
+    ask('Trace the accusation for Tom');
+    ask('Trace the accusation for Wren');
     expect(get('status').textContent).toBe('0 of 4 questions left');
     expect(get('notebook').textContent).toContain('No recorded account');
     expect(get('roster').querySelectorAll<CaseElement>('button').every(b => b.disabled)).toBe(true);
-    ask('Ask about the bread — Ada');
+    ask('Ask about the bread for Ada');
     expect(get('notebook').textContent).not.toContain('Firsthand');
     cite('fen:accusation'); cite('wren:accusation');
     decide('uncertain');

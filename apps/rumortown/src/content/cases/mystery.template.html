@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'HASH'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23764b2c'/%3E%3Cpath d='M6 21V15a10 7 0 0 1 20 0v6z' fill='%23f9e7b7'/%3E%3C/svg%3E">
-<title>The missing loaf · Rumourtown</title>
+<title>The missing loaf | Rumourtown</title>
 <style>
 :root{color-scheme:light dark;--ground:#e9e4d8;--paper:#fffcf3;--ink:#292d24;--muted:#595d50;--line:#c8c2b2;--green:#355b44;--on-green:#fff;--accent:#824221;--soft:#f1dfc2;--direct:#dbe7d7;--direct-ink:#29432c}
 @media(prefers-color-scheme:dark){:root{--ground:#1e2520;--paper:#29322a;--ink:#f1eddf;--muted:#c4c9b9;--line:#596257;--green:#baddb4;--on-green:#192d1d;--accent:#f0bd89;--soft:#49372b;--direct:#384b38;--direct-ink:#dbf0d6}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-a{color:var(--green)}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);display:inline-flex;align-items:center;min-height:44px}
+::selection{background:var(--green);color:var(--on-green)}
 button,input,summary,a{touch-action:manipulation}
-button{font:inherit;font-weight:650;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:.55rem .7rem;min-height:44px;cursor:pointer}
+button{font:inherit;font-weight:650;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 12px;min-height:44px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--green);background:var(--direct)}
-button:disabled{opacity:.56;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,article:focus-visible,section:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{color:var(--muted);background:var(--ground);border-style:dashed;cursor:default}
+:focus-visible,article:focus,section:focus{outline:3px solid var(--accent);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}
 h1{font-size:clamp(2.45rem,5vw,4.6rem);letter-spacing:-.045em}
 h2{font-size:1.65rem}
 h3{font-size:1.05rem}
-.eyebrow,.index{font-size:.74rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.metadata{font-size:.875rem;font-weight:650;color:var(--accent)}
 .muted{font-size:.9rem;color:var(--muted)}
 .wrap{width:min(1220px,100% - 36px);margin:auto}
-.mast{padding:20px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast{padding:20px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:.02em}
 .mast a{font-weight:650}
 .intro{padding:36px 0 28px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
@@ -34,7 +35,7 @@ h3{font-size:1.05rem}
 .intro-copy>p:last-child{font-size:1.13rem;max-width:54ch}
 .budget{border:1px solid var(--line);border-radius:8px;padding:18px 22px;background:var(--paper);min-width:225px}
 .budget strong{display:block;font-size:1.26rem}
-.budget .progress{color:var(--accent);font-size:1.4rem;letter-spacing:.15em}
+.budget .progress{color:var(--accent);font-size:1.4rem;letter-spacing:.08em}
 .layout{display:grid;grid-template-columns:minmax(320px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start;padding-bottom:32px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
 .panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
@@ -42,24 +43,24 @@ h3{font-size:1.05rem}
 #back-to-questions{margin-top:2px}
 .villager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .identity{display:flex;gap:10px;align-items:center;min-width:0}
-.identity p{font-size:.83rem;color:var(--muted)}
-.avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--direct);color:var(--direct-ink);font:700 1.2rem Georgia,serif}
+.identity p{font-size:.875rem;color:var(--muted)}
+.avatar{width:40px;height:40px;padding:8px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--direct);color:var(--direct-ink);font:700 1.2rem Georgia,serif}
 .questions{display:grid;gap:5px;flex:none}
-.questions button{font-size:.83rem;padding:.45rem .6rem}
+.questions button{font-size:.875rem;padding:8px 10px}
 .board-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
 .empty{border:1px dashed var(--line);padding:28px;text-align:center;color:var(--muted);border-radius:8px}
 .evidence{padding:14px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow-wrap:anywhere}
 .evidence>*+*{margin-top:7px}
 .evidence-meta{display:flex;gap:12px;align-items:center}
-.index{border:1px solid var(--line);padding:2px 6px;border-radius:3px}
-.tag{display:inline-block;border-radius:4px;padding:3px 7px;font-size:.78rem;font-weight:700}
+.index{border:1px solid var(--line);padding:8px;border-radius:3px;font-size:.875rem;font-weight:650;color:var(--accent)}
+.tag{display:inline-block;border-radius:4px;padding:8px;font-size:.875rem;font-weight:700}
 .direct{background:var(--direct);color:var(--direct-ink)}
 .hearsay{background:var(--soft);color:var(--accent)}
 .claim{font-family:Georgia,serif;font-size:1.15rem}
 .trail{padding-left:1.6rem;font-size:.88rem;color:var(--muted)}
-summary{cursor:pointer;color:var(--green);font-weight:650;min-height:32px}
+summary{cursor:pointer;color:var(--green);font-weight:650;min-height:44px;padding:10px 0}
 .cite{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:9px;font-size:.9rem;cursor:pointer;min-height:44px}
-input{accent-color:var(--green);width:18px;height:18px;flex:none}
+input{accent-color:var(--green);width:44px;height:44px;margin:0;flex:none}
 .section{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
 .section>h2{margin-bottom:8px}
 .origin{border:1px solid var(--line);padding:12px;border-radius:8px;margin-top:10px}
@@ -69,7 +70,7 @@ input{accent-color:var(--green);width:18px;height:18px;flex:none}
 .branches li:before{content:"";position:absolute;left:-16px;top:15px;width:10px;border-top:1px solid var(--accent)}
 fieldset{border:0;margin:12px 0;padding:0}
 legend{font-weight:650;margin-bottom:6px}
-.decision{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 0;cursor:pointer}
+.decision{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 0;cursor:pointer}
 .primary{background:var(--green);color:var(--on-green);border-color:var(--green)}
 .primary:hover:not(:disabled){background:var(--green);color:var(--on-green);filter:brightness(.9)}
 .verdict-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -79,7 +80,6 @@ legend{font-weight:650;margin-bottom:6px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}
 .intro{grid-template-columns:1fr;gap:16px}
 .budget{min-width:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.budget .eyebrow{width:100%}
 .panel{padding:18px}}
 @media(max-width:420px){.wrap{width:calc(100% - 24px)}
 .intro{padding-top:24px}
@@ -95,21 +95,21 @@ legend{font-weight:650;margin-bottom:6px}
 <header class="mast"><span class="brand">Rumourtown / Case file 01</span><a href="./">Back to the village</a></header>
 <main>
 <section class="intro" aria-labelledby="title">
-<div class="intro-copy"><p class="eyebrow">A fictional village mystery · 08:40</p><h1 id="title">The missing loaf</h1><p>Tom is accused of taking bread from the bakery. You have four questions before you must decide whether the accusation is supported. A story told twice is not necessarily two pieces of evidence.</p></div>
-<div class="budget"><p class="eyebrow">Your interview budget</p><strong id="status" role="status"></strong><span aria-hidden="true" class="progress" id="progress"></span></div>
+<div class="intro-copy"><h1 id="title">Investigate the missing loaf</h1><p>At 08:40 in this fictional village, Tom is accused of taking bread from the bakery. You have four questions before you must decide whether the accusation is supported. A story told twice is not necessarily two pieces of evidence.</p></div>
+<div class="budget"><strong id="status" role="status"></strong><span aria-hidden="true" class="progress" id="progress"></span></div>
 </section>
 <div class="layout">
 <section class="panel" aria-labelledby="interview-title">
-<div class="panel-head"><span class="index">01</span><h2 id="interview-title">Question villagers</h2></div>
+<div class="panel-head"><h2 id="interview-title">Question villagers</h2></div>
 <p class="panel-guide">Each question costs one slot, even a dead end. Ask about the accusation to trace a rumor, or ask about the bread to investigate what happened.</p>
 <div id="roster"></div>
 </section>
 <section class="panel" aria-labelledby="board-title">
-<div class="board-head"><div class="panel-head"><span class="index">02</span><h2 id="board-title">Evidence board</h2></div><p class="muted">Only accounts you uncover are pinned. Cite the cards you rely on for your verdict.</p></div>
+<div class="board-head"><div class="panel-head"><h2 id="board-title">Evidence board</h2></div><p class="muted">Only accounts you uncover are pinned. Cite the cards you rely on for your verdict.</p></div>
 <div id="notebook"></div>
 <button id="back-to-questions" type="button" hidden>Ask another question</button>
 <section class="section" aria-labelledby="origin-title"><h2 id="origin-title">Shared origins</h2><p class="muted">Branches show recorded transmission roots, not verified truth. A villager may remember a different source.</p><div id="groups"></div></section>
-<section class="section" aria-labelledby="verdict-title"><div class="panel-head"><span class="index">03</span><h2 id="verdict-title">Give a verdict</h2></div>
+<section class="section" aria-labelledby="verdict-title"><div class="panel-head"><h2 id="verdict-title">Give a verdict</h2></div>
 <p class="muted">For a decisive verdict, look for firsthand evidence beyond Tom's own account and compare the origins of at least two accusation reports. If you don't have enough, say so.</p>
 <form id="verdict"><fieldset><legend>What does your evidence support?</legend><label class="decision"><input type="radio" name="decision" value="accuse"> The accusation is supported</label><label class="decision"><input type="radio" name="decision" value="dismiss"> Dismiss the accusation</label><label class="decision"><input type="radio" name="decision" value="uncertain"> Not enough evidence</label></fieldset><div class="verdict-actions"><span class="muted" id="citation-count" role="status">0 cited</span><button type="submit" class="primary" id="submit" disabled>Submit verdict</button></div></form>
 <section class="result" id="result" tabindex="-1" hidden></section>
@@ -117,7 +117,7 @@ legend{font-weight:650;margin-bottom:6px}
 </section>
 </div>
 </main>
-<footer class="footer"><p class="muted">Fictional case · fixed simulation snapshot · no account or connection needed</p><button id="reset" type="button">Restart case</button></footer>
+<footer class="footer"><p class="muted">Fictional case based on a fixed simulation snapshot. No account or connection needed.</p><button id="reset" type="button">Restart case</button></footer>
 </div>
 <script type="application/json" id="case-data">CASE_DATA</script>
 <script>CLIENT_SCRIPT</script>
