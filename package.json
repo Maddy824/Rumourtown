@@ -30,10 +30,10 @@
     "load:check": "node scripts/load-check.mjs"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261021.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vitest": "^4.1.12",
-    "wrangler": "^4.151.3"
+    "wrangler": "^4.176.1"
   }
 }
